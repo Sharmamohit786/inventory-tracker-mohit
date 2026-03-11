@@ -14,3 +14,8 @@ class InventoryTracker:
             print(f"Stock level for {item_name}: {self.items[item_name]}")
         else:
             print(f"{item_name} not found in inventory.")
+
+    def alertLowStock(self, threshold=5):
+        for item, quantity in self.items.items():
+            if quantity < threshold:
+                print(f"Alert: {item} is low on stock ({quantity} left)")
